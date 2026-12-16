@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-073406-6D5A-BipartiteTuranExponentsAreRational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b",
+      "source": {
+        "revision": "ea283a87a578d1eb57af58d7aa5a9e27b1363dc1",
+        "path": "README.md",
+        "sha256": "68a56d815905e1451b54135f9841e724e88146cea4c094f8e23736b6a6c3a955",
+        "authors": [
+          "Paul Erdős",
+          "Miklós Simonovits"
+        ],
+        "locator": "Section III, item 2, the rationality question immediately following Eq. (1), journal p. 30 (PDF p. 6).",
+        "prior_credit": "Paul Erdős and Miklós Simonovits posed the question jointly. Erdős is the sole author of the cited 1981 paper and presents the question among their joint problems. Erdős stated the rationality expectation in 1974 and reported it jointly with Simonovits in 1975. The Lean target follows part (ii) by the Formal Conjectures Authors."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be a finite simple bipartite graph, and let \\(\\operatorname{ex}(n,G)\\) be the maximum number of edges in a simple graph on \\(n\\) vertices that has no copy of \\(G\\) as a subgraph.\n\nSuppose that real numbers \\(\\beta\\in[1,2)\\) and \\(c>0\\) such that\n\\[\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^\\beta}=c.\n\\]\nMust \\(\\beta\\) be rational?",
+          "title": "Must a bipartite graph’s Turán exponent be rational when its Turán number has a power asymptotic? (Erdős Problem 713)",
+          "value": "The target asks whether an existing positive power asymptotic for a single forbidden bipartite graph forces the exponent to be rational."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 是有限简单二部图。记 \\(\\operatorname{ex}(n,G)\\) 为所有恰有 \\(n\\) 个顶点且不含 \\(G\\) 作为子图的简单图中的最大边数。\n\n假设实数 \\(\\beta\\in[1,2)\\) 和 \\(c>0\\) 满足\n\\[\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^\\beta}=c.\n\\]\n那么 \\(\\beta\\) 必为有理数吗？",
+          "title": "二部图的图兰数若具有幂函数渐近式，其指数必为有理数吗？（埃尔德什问题 713）",
+          "value": "形式化把对象固定为单个二部禁图，并在图兰数确有正倍幂函数渐近式的前提下检验指数是否必为有理数。"
+        }
+      }
+    }
+  }
 }
