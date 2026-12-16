@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "设 \\(G\\) 是有限简单二部图。",
+      "id": "finite-bipartite-graph",
+      "lean_fragment": "  ∀ (q : ℕ) (G : SimpleGraph (Fin q)), G.IsBipartite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of \\(G\\) is an injection on its vertices that takes each edge of \\(G\\) to an edge of the host graph.",
+      "id": "forbidden-copy",
+      "lean_fragment": "(fun n : ℕ => (extremalNumber n G : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume \\(G\\) has at least two edges. If \\(G\\) has at most one edge, its Turán number is eventually zero and the positive limit is impossible.",
+      "id": "two-edge-condition",
+      "lean_fragment": "2 ≤ G.edgeFinset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "假设实数 \\(\\beta\\in[1,2)\\) 和 \\(c>0\\) 满足",
+      "id": "real-parameters",
+      "lean_fragment": "∀ β c : ℝ, β ∈ Set.Ico 1 2 → 0 < c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^\\beta}=c.\n\\]",
+      "id": "positive-power-limit",
+      "lean_fragment": "Asymptotics.IsEquivalent atTop\n        (fun n : ℕ => (extremalNumber n G : ℝ))\n        (fun n : ℕ => c * (n : ℝ) ^ β) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Eq. (1) of the paper, \\(\\beta=1+\\alpha\\) with \\(0\\leq\\alpha<1\\). The paper uses the edge threshold \\(f(n;G)=\\operatorname{ex}(n,G)+1\\) for sufficiently large \\(n\\). Adding one preserves the limit, and \\(1+\\alpha\\) is rational exactly when \\(\\alpha\\) is rational.",
+      "id": "threshold-and-exponent-normalization",
+      "lean_fragment": "∀ β c : ℝ, β ∈ Set.Ico 1 2 → 0 < c →\n      Asymptotics.IsEquivalent atTop\n        (fun n : ℕ => (extremalNumber n G : ℝ))\n        (fun n : ℕ => c * (n : ℝ) ^ β) →\n      β ∈ Set.range ((↑) : ℚ → ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "那么 \\(\\beta\\) 必为有理数吗？",
+      "id": "conditional-rationality",
+      "lean_fragment": "β ∈ Set.range ((↑) : ℚ → ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c29b0d145ab4d898618d42b817c5ccc086f8288",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the growth assumption explicit. It represents each finite forbidden graph on a numbered vertex set and expresses rationality through the canonical embedding of the rationals into the reals.",
+      "credit": "Paul Erdős and Miklós Simonovits posed the question jointly. Erdős presented it in Section III, item 2 of his 1981 Combinatorica paper. His 1974 and 1975 papers record earlier formulations. The Lean target adapts part (ii) by the Formal Conjectures Authors.",
+      "motivation": "A forbidden bipartite graph can limit the growth of the maximum edge count well below the quadratic scale. This question asks whether the exponent must be rational whenever that count has a positive finite power asymptotic.",
+      "statement": "Let \\(G\\) be a finite simple bipartite graph, and let \\(\\operatorname{ex}(n,G)\\) be the maximum number of edges in a simple graph on \\(n\\) vertices that has no copy of \\(G\\) as a subgraph.\n\nSuppose that real numbers \\(\\beta\\in[1,2)\\) and \\(c>0\\) such that\n\\[\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^\\beta}=c.\n\\]\nMust \\(\\beta\\) be rational?",
+      "title": "Must a bipartite graph’s Turán exponent be rational when its Turán number has a power asymptotic? (Erdős Problem 713)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确写出最大边数的增长前提，用带编号的顶点集表示每个有限禁图，并用有理数到实数的标准嵌入表达指数有理性。",
+      "credit": "Paul Erdős 与 Miklós Simonovits 共同提出此问。Erdős 在他独著的 1981 年 Combinatorica 论文第 III 节第 2 项中记载该问。他在 1974 年和 1975 年的文章中给出了较早的表述。Lean 目标改编自 Formal Conjectures 作者的第 (ii) 问。",
+      "motivation": "禁止一个固定的二部图作为子图，可能使最大边数的增长慢于二次增长。本问考察当这个最大边数已有正有限的幂函数渐近式时，其指数是否必为有理数。",
+      "statement": "设 \\(G\\) 是有限简单二部图。记 \\(\\operatorname{ex}(n,G)\\) 为所有恰有 \\(n\\) 个顶点且不含 \\(G\\) 作为子图的简单图中的最大边数。\n\n假设实数 \\(\\beta\\in[1,2)\\) 和 \\(c>0\\) 满足\n\\[\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^\\beta}=c.\n\\]\n那么 \\(\\beta\\) 必为有理数吗？",
+      "title": "二部图的图兰数若具有幂函数渐近式，其指数必为有理数吗？（埃尔德什问题 713）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-073406-6D5A-BipartiteTuranExponentsAreRational",
+  "review_scope": {
+    "boundary_cases": "β 包含 1 并排除 2。自然数趋于无穷的滤子忽略零和其他有限初段。至多一边的禁图在 Mathlib 的图兰数约定下最终取零。",
+    "correspondence": {
+      "conclusion": "每个满足前件的 β 都在有理数到实数的标准嵌入的像中，即存在有理数，其实数像等于 β。",
+      "correspondence": "β = 1 + α 对应原式的实指数。对这里的 G，f(n;G) 最终等于 ex(n,G) 加一，除以 n 的 β 次幂后差趋零。加减一保持有理性。",
+      "definitions": "G 是有限简单二部禁图。图兰数是在全部 n 顶点简单宿主中避开 G 的普通子图副本时的最大边数。Lean 采用 SimpleGraph、Fin 和 extremalNumber。",
+      "hypotheses": "G 至少两条边。实指数 β 属于 [1,2)，实常数 c 严格为正。图兰数除以 n 的 β 次幂趋于 c，等价于以 c 乘该幂为参照的 IsEquivalent。",
+      "reviewer": "site-review-sej--pdG_X-yKv06G9Oo7T4nLYUanz6lwp37FELh9gw",
+      "scope": "本题固定 Erdős 问题 713 的第二问。形式化逐个约束实际满足式（1）的指数。普遍存在正有限幂渐近式以及给定有理指数能否由禁图实现是各自独立的提问。",
+      "source_statement": "Er81 第 III 节第 2 项，期刊第 30 页，作者公开 PDF 第 6 页。式（1）之后直接问 “Is the α = α(G) in (1) always rational?”"
+    },
+    "dependencies": "目标使用 Mathlib 的普通子图副本、图兰数、渐近等价、实数幂和有理数嵌入。固定来源为 Er81 及 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 的第 (ii) 问。",
+    "domains": "q 和 n 为自然数。禁图顶点在 Fin q，宿主在 Fin n。β 和 c 为实数，有理性按 ℚ 到 ℝ 的嵌入取像。",
+    "nonvacuity": "以三顶点两边路径为禁图时，宿主最大度至多一，因此图兰数恰为 floor(n/2)。取 β = 1 和 c = 1/2，满足全部前件。",
+    "preparer": "site-publication-0c29b0d145ab4d898618d42b817c5ccc086f8288",
+    "reviewer": "site-review-sej--pdG_X-yKv06G9Oo7T4nLYUanz6lwp37FELh9gw",
+    "source_sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485",
+    "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Miklós Simonovits"
+    ],
+    "locator": "Section III, item 2, the rationality question immediately following Eq. (1), journal p. 30 (PDF p. 6).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Miklós Simonovits posed the question jointly. Erdős is the sole author of the cited 1981 paper and presents the question among their joint problems. Erdős stated the rationality expectation in 1974 and reported it jointly with Simonovits in 1975. The Lean target follows part (ii) by the Formal Conjectures Authors.",
+    "revision": "0c29b0d145ab4d898618d42b817c5ccc086f8288",
+    "sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485"
+  },
+  "source_digest": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485",
+  "sources": {
+    "README.md": {
+      "sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n-- Adapted from Formal Conjectures, Erdős 713(ii), at 9bc65daced6ad17f08f3fada894af359ce75c38b.\nopen Filter SimpleGraph\n\nopen scoped Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ) (G : SimpleGraph (Fin q)), G.IsBipartite → 2 ≤ G.edgeFinset.card →\n    ∀ β c : ℝ, β ∈ Set.Ico 1 2 → 0 < c →\n      Asymptotics.IsEquivalent atTop\n        (fun n : ℕ => (extremalNumber n G : ℝ))\n        (fun n : ℕ => c * (n : ℝ) ^ β) →\n      β ∈ Set.range ((↑) : ℚ → ℝ)\n",
+    "state": "preparing",
+    "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b"
+  },
+  "target_id": "proposition"
+}

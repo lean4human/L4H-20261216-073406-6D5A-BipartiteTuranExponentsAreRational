@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "顶点数较小或图为空时仍可解释图对象，两边条件随后剔除退化实例。",
+      "clause": "finite-bipartite-graph",
+      "conclusion": "对每个符合前提的 G，结论约束其给定的实指数。Lean 中的 q 只记禁图的顶点数。",
+      "definitions": "SimpleGraph 表示无向无环简单图，G.IsBipartite 要求 G 的顶点可分为两个独立部。",
+      "dependencies": "Fin 的有限性及 SimpleGraph.IsBipartite 的定义来自 Lean 和 Mathlib。有限顶点重编号保持是否存在副本。",
+      "hypotheses": "二部性是禁图 G 的假设，计算图兰数的 n 顶点宿主可为任意简单图。",
+      "nonvacuity": "三顶点、两条边的路径是有限简单二部图，满足禁图条件并有正的线性渐近式。",
+      "quantifiers": "对每个自然数 q 和每个 Fin q 上的 G 作全称量化，任意有限顶点集都可重编号为 Fin q。",
+      "scope_and_credit": "Er81 第 III 节第 2 项开头把 G 设为二部图，并将这一组问题归为 Erdős 与 Simonovits 的共同问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 G 至少两边时，空边宿主提供一个可行图。当 n 小于 G 的顶点数时，任何宿主都不含该副本。",
+      "clause": "forbidden-copy",
+      "conclusion": "返回的自然数边数嵌入实数，作为幂渐近的分子。",
+      "definitions": "Mathlib 的 extremalNumber 对不包含 G.Copy 的宿主取最大边数。Copy 是注入图同态，允许非诱导子图。",
+      "dependencies": "核对了 Mathlib 的 SimpleGraph.Copy 和 SimpleGraph.extremalNumber 的定义。边集合以 edgeFinset 计数。",
+      "hypotheses": "单射保持 G 的每条边。孤立点仍占一个顶点，宿主中的额外边允许存在。",
+      "nonvacuity": "对三顶点两边路径，恰当宿主是匹配加孤立点，可达到 floor(n/2) 条边。",
+      "quantifiers": "对给定的 n 和 G，在所有 n 顶点简单宿主图中取极值。宿主可重编号为 Fin n。",
+      "scope_and_credit": "Er81 第 III 节先定义用普通子图判定的边数阈值。这里以图兰数表示同一禁图问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无边 G 在 n 足够大时嵌于每个宿主，Mathlib 空极值按零处理。一边情形最终也取零。",
+      "clause": "two-edge-condition",
+      "conclusion": "该条件保留所有可能满足正极限的 G，因此条件性有理结论覆盖原问的有效情形。",
+      "definitions": "edgeFinset.card 计无向简单边，两个方向的相邻关系表示同一条边。",
+      "dependencies": "Mathlib 的极值采用自然数的上确界，源码明确在每个宿主都含 G 时取零。",
+      "hypotheses": "至少两条边保证禁图非退化。具一条边的有限禁图在 n 足够大时可嵌入任何带边宿主。",
+      "nonvacuity": "三顶点两边路径恰好达到下界，其图兰数除以 n 趋于二分之一。",
+      "quantifiers": "边数条件逐个约束禁图 G，并独立于趋于无穷的宿主顶点数 n。",
+      "scope_and_credit": "两边条件沿用固定 Formal Conjectures 713(ii)，并由 Er81 正极限假设的有效范围支持。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "β = 1 包含在内，β = 2 排除在外。c = 0 与负 c 均未进入蕴含式的有效前提。",
+      "clause": "real-parameters",
+      "conclusion": "有理性结论施加于给定的 β。c 在公式中充当渐近常数。",
+      "definitions": "Set.Ico 1 2 是实数左闭右开区间。c 的实数类型及严格正性保证其为有限正数。",
+      "dependencies": "实数区间和序用于精确表达 Er81 的指数范围，实数乘法表达常数倍。",
+      "hypotheses": "Er81 的 0 ≤ α < 1 经 β = 1 + α 变为 1 ≤ β < 2，正有限 c 保持不变。",
+      "nonvacuity": "对三顶点两边路径取 β = 1、c = 1/2，两个实参数均满足取值条件。",
+      "quantifiers": "对任意给定实数 β 和 c 作全称量化。c 可随 G 与 β 选取，随后在 n 趋于无穷时固定。",
+      "scope_and_credit": "取值范围按 Er81 式（1）。Er74c 式（6）的实指数严格大于一，仅作早期出处。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "atTop 忽略有限初段，n = 0 的实幂取值不影响极限。加一后的归一化误差趋于零。",
+      "clause": "positive-power-limit",
+      "conclusion": "正有限极限是有理性蕴含的前件。冻结命题对每个已有这种极限的参数对生效。",
+      "definitions": "n 转为实数后使用实数幂。IsEquivalent 在分母最终非零时等价于两函数之比趋于一。",
+      "dependencies": "Mathlib 的 isEquivalent_iff_tendsto_one 允许将最终非零的渐近等价改写为比值极限。",
+      "hypotheses": "因 c > 0 且 n 最终为正，c n^β 最终严格为正。比值趋于一当且仅当图兰数除以 n^β 趋于 c。",
+      "nonvacuity": "对三顶点两边路径，floor(n/2)/n 趋于 1/2，给出满足整个渐近前件的实例。",
+      "quantifiers": "atTop 作用于自然数 n，给定禁图 G 和实参数 β、c 对所有这些 n 固定。",
+      "scope_and_credit": "Er81 式（1）要求实际极限。目录中讨论的仅同阶的历史表述具有不同前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数范围使 n^β 至少线性增长，因此 1/n^β 趋于零。渐近比较忽略不适用的有限初段。",
+      "clause": "threshold-and-exponent-normalization",
+      "conclusion": "归一化阈值和归一化图兰数有相同极限。实数 α 与 α + 1 的有理性等价。",
+      "definitions": "f 是迫使含禁图的最小边数，ex 是避开禁图的最大边数。对这里的 G，最终相差一。",
+      "dependencies": "所用事实是对宿主删边的单调性、实数幂的增长以及有理数对加减一的封闭性。",
+      "hypotheses": "G 至少两边且 n 足够大时，删边保留避禁图性质，因此阈值恰为图兰数加一。",
+      "nonvacuity": "三顶点两边路径的阈值为 floor(n/2) + 1，归一化后仍有正有限极限 1/2。",
+      "quantifiers": "固定 G，只让 n 增长。原式中每个 α、c 对应相同常数 c 与 β = 1 + α。",
+      "scope_and_credit": "Er81 第 III 节的边数阈值定义和第 2 项式（1）共同给出这两项等价转换。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "β = 1 时以有理数一为原像。对任何允许的 β，减一可把结论还原为原文 α 有理。",
+      "clause": "conditional-rationality",
+      "conclusion": "结论只要求存在映到 β 的有理数。命题的否定需要给出满足同一前件的无理指数。",
+      "definitions": "((↑) : ℚ → ℝ) 是有理数到实数的标准嵌入，恰好表达 β 是有理实数。",
+      "dependencies": "Set.range 表示函数的像，Rat 到 Real 的标准强制转换给出所需的精确等式。",
+      "hypotheses": "适用范围由上述二部性、边数、实参数范围和正有限幂渐近共同给定。",
+      "nonvacuity": "三顶点两边路径的参数满足前件，且 β = 1 确实在该有理嵌入的像中。",
+      "quantifiers": "结论随 G、β、c 各自全称量化。Set.range 成员性具体表示存在一个有理数 r 使实数强制转换等于 β。",
+      "scope_and_credit": "对应 Er81 式（1）之后的有理性问句及固定 Formal Conjectures 713(ii)。存在性问句和指数实现问句各有自己的目标。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a3af58862e34d2ef990bff82f6df63bed64475eff9e267fe907de6db2f2af52",
+  "repository": "lean4human/L4H-20261216-073406-6D5A-BipartiteTuranExponentsAreRational",
+  "reviewer_operation": "site-review-sej--pdG_X-yKv06G9Oo7T4nLYUanz6lwp37FELh9gw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er81 第 III 节第 2 项单独询问式（1）中的 α 是否总为有理数。式（1）给出二部禁图、指数区间和正有限极限。阈值与图兰数最终差一，且 α 加一等价地保存有理性，因此冻结的全称蕴含对该问完整。Er74c（第 78 页式（6））与 Er75（第 2 项式（4）后）分别留下早期有理性说法和共同归功。冻结稿双语数学内容逐式一致，KaTeX 0.19.1 严格解析全部 42 处公式。管理详情的 collection/erdos-problems 与主站分类键一致。英文前提句漏了连接实参数与公式的谓语，数学公式与上下文足以唯一确定含义。",
+  "source_digest": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485",
+  "target_id": "proposition"
+}
