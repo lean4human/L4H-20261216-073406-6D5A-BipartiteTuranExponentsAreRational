@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b",
-      "source": {
-        "revision": "0c29b0d145ab4d898618d42b817c5ccc086f8288",
-        "path": "README.md",
-        "sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485",
-        "authors": [
-          "Paul Erdős",
-          "Miklós Simonovits"
-        ],
-        "locator": "Section III, item 2, the rationality question immediately following Eq. (1), journal p. 30 (PDF p. 6).",
-        "prior_credit": "Paul Erdős and Miklós Simonovits posed the question jointly. Erdős is the sole author of the cited 1981 paper and presents the question among their joint problems. Erdős stated the rationality expectation in 1974 and reported it jointly with Simonovits in 1975. The Lean target follows part (ii) by the Formal Conjectures Authors."
-      },
       "reading": {
         "en": {
           "statement": "Let \\(G\\) be a finite simple bipartite graph, and let \\(\\operatorname{ex}(n,G)\\) be the maximum number of edges in a simple graph on \\(n\\) vertices that has no copy of \\(G\\) as a subgraph.\n\nSuppose that real numbers \\(\\beta\\in[1,2)\\) and \\(c>0\\) such that\n\\[\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^\\beta}=c.\n\\]\nMust \\(\\beta\\) be rational?",
@@ -36,7 +23,44 @@
           "title": "二部图的图兰数若具有幂函数渐近式，其指数必为有理数吗？（埃尔德什问题 713）",
           "value": "形式化把对象固定为单个二部禁图，并在图兰数确有正倍幂函数渐近式的前提下检验指数是否必为有理数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "β 包含 1 并排除 2。自然数趋于无穷的滤子忽略零和其他有限初段。至多一边的禁图在 Mathlib 的图兰数约定下最终取零。",
+        "correspondence": {
+          "conclusion": "每个满足前件的 β 都在有理数到实数的标准嵌入的像中，即存在有理数，其实数像等于 β。",
+          "correspondence": "β = 1 + α 对应原式的实指数。对这里的 G，f(n;G) 最终等于 ex(n,G) 加一，除以 n 的 β 次幂后差趋零。加减一保持有理性。",
+          "definitions": "G 是有限简单二部禁图。图兰数是在全部 n 顶点简单宿主中避开 G 的普通子图副本时的最大边数。Lean 采用 SimpleGraph、Fin 和 extremalNumber。",
+          "hypotheses": "G 至少两条边。实指数 β 属于 [1,2)，实常数 c 严格为正。图兰数除以 n 的 β 次幂趋于 c，等价于以 c 乘该幂为参照的 IsEquivalent。",
+          "reviewer": "site-review-sej--pdG_X-yKv06G9Oo7T4nLYUanz6lwp37FELh9gw",
+          "scope": "本题固定 Erdős 问题 713 的第二问。形式化逐个约束实际满足式（1）的指数。普遍存在正有限幂渐近式以及给定有理指数能否由禁图实现是各自独立的提问。",
+          "source_statement": "Er81 第 III 节第 2 项，期刊第 30 页，作者公开 PDF 第 6 页。式（1）之后直接问 “Is the α = α(G) in (1) always rational?”"
+        },
+        "dependencies": "目标使用 Mathlib 的普通子图副本、图兰数、渐近等价、实数幂和有理数嵌入。固定来源为 Er81 及 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 的第 (ii) 问。",
+        "domains": "q 和 n 为自然数。禁图顶点在 Fin q，宿主在 Fin n。β 和 c 为实数，有理性按 ℚ 到 ℝ 的嵌入取像。",
+        "evidence": {
+          "audit_sha256": "7d5c6def98fbafd8b527ec1b6eaf2a799e4bd1c31db8140455b34ea1ba314ce8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a3af58862e34d2ef990bff82f6df63bed64475eff9e267fe907de6db2f2af52"
+        },
+        "nonvacuity": "以三顶点两边路径为禁图时，宿主最大度至多一，因此图兰数恰为 floor(n/2)。取 β = 1 和 c = 1/2，满足全部前件。",
+        "preparer": "site-publication-0c29b0d145ab4d898618d42b817c5ccc086f8288",
+        "reviewer": "site-review-sej--pdG_X-yKv06G9Oo7T4nLYUanz6lwp37FELh9gw",
+        "source_sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485",
+        "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Miklós Simonovits"
+        ],
+        "locator": "Section III, item 2, the rationality question immediately following Eq. (1), journal p. 30 (PDF p. 6).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Miklós Simonovits posed the question jointly. Erdős is the sole author of the cited 1981 paper and presents the question among their joint problems. Erdős stated the rationality expectation in 1974 and reported it jointly with Simonovits in 1975. The Lean target follows part (ii) by the Formal Conjectures Authors.",
+        "revision": "0c29b0d145ab4d898618d42b817c5ccc086f8288",
+        "sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485"
+      },
+      "state": "ready",
+      "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b"
     }
   }
 }
