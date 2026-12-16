@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "b4160418c3aa1cac7e2e0b582bb28301fe7ca37ba849c68474c534a7c0e4309b",
       "source": {
-        "revision": "ea283a87a578d1eb57af58d7aa5a9e27b1363dc1",
+        "revision": "0c29b0d145ab4d898618d42b817c5ccc086f8288",
         "path": "README.md",
-        "sha256": "68a56d815905e1451b54135f9841e724e88146cea4c094f8e23736b6a6c3a955",
+        "sha256": "11ac3663a44c66adf75527d5b62d745a8587d5e8a3142c1ef9881cf72eed3485",
         "authors": [
           "Paul Erdős",
           "Miklós Simonovits"
